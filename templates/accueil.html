@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Saas Financier</title>
+    <link rel="stylesheet" href="{% static 'style.css'%}">
+</head>
+<body>
+    <h1>Mon Saas Financier</h1>
+    <p>Gérez vos recettes et vos dépenses simplement.</p>
+    <h2>Mon résumé financier</h2>
+    <div class="resume-financier">
+        <div class="carte">
+            <h3>Total des recettes</h3>
+            <p>{{ recettes_total }} €</p>
+        </div>
+        <div class="carte">
+            <h3>Total des dépenses</h3>
+            <p>{{ depenses_total }} €</p>
+        </div>
+        <div class="carte">
+            <h3>solde actuel</h3>
+            <p>{{ solde }} €</p>
+            </div>
+        
+    </div>
+    <h2>Ajouter une transaction</h2>
+    <form method="POST">
+        {%csrf_token%}
+        <label for="type">Type de transaction :</label>
+        <select id="type" name="type" required>
+            <option value="RECETTE">Recette</option>
+            <option value="DEPENSE">Dépense</option>
+            
+            
+        </select>
+        <label for="description">Description :</label>
+        <input type="text" id="description" name="description" required>
+        <label for="montant">Montant en euros :</label>
+        <input type="number" id="montant" name="montant" step="0.01" required>
+        <button type="submit">Enregistrer la transaction</button>
+    </form>
+    <h2>Historique des transactions</h2>
+    {% for transaction in transactions %}
+    <p>
+        {{ transaction.get_type_display}} - {{ transaction.description}} -{{ transaction.montant}} €
+    </p>
+    {% empty %}
+    <p>Aucune transaction enregistrée.</p>
+    {% endfor %}
+</body>
+</html>
