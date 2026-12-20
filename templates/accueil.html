@@ -8,6 +8,10 @@
 </head>
 <body>
     <h1>Mon Saas Financier</h1>
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Se déconnecter</button>
+    </form>
     <p>Gérez vos recettes et vos dépenses simplement.</p>
     <h2>Mon résumé financier</h2>
     <div class="resume-financier">

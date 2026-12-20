@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <title>Connexion - Mon Saas Financier</title>
+
+    </head>
+    <body>
+        <h1> Connexion</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Se connecter</button>
+
+        </form>
+    </body>
+</html>

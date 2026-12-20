@@ -1,5 +1,7 @@
 from django.db import models
+from django.conf import settings
 class Transaction(models.Model):
+    user = models.ForeignKey (settings.AUTH_USER_MODEL, on_delete=models.CASCADE, null=True, blank=True)
     TYPE_CHOICES=[("RECETTE","Recette"),("DEPENSE","Dépense"),]
     type = models.CharField(max_length=10,choices=TYPE_CHOICES)
     description = models.CharField(max_length=200)
