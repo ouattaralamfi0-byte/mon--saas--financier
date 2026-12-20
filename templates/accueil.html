@@ -26,6 +26,9 @@
         
     </div>
     <h2>Ajouter une transaction</h2>
+    {% if erreur %}
+    <p style="color: red; ">{{erreur}}</p>
+    {% endif %}
     <form method="POST">
         {%csrf_token%}
         <label for="type">Type de transaction :</label>
@@ -42,12 +45,36 @@
         <button type="submit">Enregistrer la transaction</button>
     </form>
     <h2>Historique des transactions</h2>
-    {% for transaction in transactions %}
-    <p>
-        {{ transaction.get_type_display}} - {{ transaction.description}} -{{ transaction.montant}} €
-    </p>
-    {% empty %}
-    <p>Aucune transaction enregistrée.</p>
-    {% endfor %}
+   <table class="tableau-transaction">
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Montant</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for transaction in transactions %}
+        <tr>
+            <td>{{ transaction.get_type_display }}</td>
+            <td>{{ transaction.description }}</td>
+            <td>{{ transaction.montant }} €</td>
+            <td>{{ transaction.date|date:"d/m/Y" }}</td>
+            <td>
+                <form method="POST" action="{% url 'supprimer_transaction' transaction.id %}">
+                    {% csrf_token %}
+                <button type="submit">Supprimer</button></form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Aucune transaction enregistrée.</td>
+            
+        </tr>
+        {% endfor %}
+    </tbody>
+   </table>
 </body>
 </html>

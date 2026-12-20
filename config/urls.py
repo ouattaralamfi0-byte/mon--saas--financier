@@ -21,4 +21,5 @@ from finances import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("",views.ajouter_transaction, name="accueil"),
+    path("supprimer/<int:id>/", views.supprimer_transaction,name="supprimer_transaction"),
 ]
